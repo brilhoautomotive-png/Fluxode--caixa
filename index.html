@@ -19,6 +19,13 @@
                         radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
+    .fcd-balance-cell { position: relative; isolation: isolate; overflow: hidden; }
+    .fcd-balance-bar {
+      position: absolute; inset: 3px auto 3px 0; z-index: -1;
+      border-radius: 3px; opacity: .24; pointer-events: none;
+      transition: width .25s ease, background-color .25s ease;
+    }
+    .fcd-balance-value { position: relative; z-index: 1; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -400,7 +407,7 @@
 
       <!-- Filter Bar -->
       <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow duration-200 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5">
           <div class="lg:col-span-2 relative">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
             <input id="tx-search" type="text" placeholder="Buscar cliente, produto, observações..." class="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
@@ -410,6 +417,9 @@
           </select>
           <select id="tx-filter-month" class="text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
             <option value="">Todos os Meses</option>
+          </select>
+          <select id="tx-filter-day" aria-label="Filtrar por dia" title="Filtrar por dia" class="text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <option value="">Todos os Dias</option>
           </select>
           <select id="tx-filter-tipo" class="text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
             <option value="">Todos os Tipos</option>
@@ -1430,6 +1440,11 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
         '<option value="all">Ano Todo (Total)</option>' +
         MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
       document.getElementById('tx-filter-month').innerHTML = '<option value="">Todos os Meses</option>' + MONTHS.map((m, i) => `<option value="${String(i + 1).padStart(2, '0')}">${m}</option>`).join('');
+      const txDay = document.getElementById('tx-filter-day');
+      const curTxDay = txDay.value;
+      txDay.innerHTML = '<option value="">Todos os Dias</option>' +
+        Array.from({ length: 31 }, (_, i) => `<option value="${String(i + 1).padStart(2, '0')}">Dia ${String(i + 1).padStart(2, '0')}</option>`).join('');
+      txDay.value = curTxDay;
     }
 
     function updateHeaderBalance() {
@@ -2004,6 +2019,7 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
       const q = document.getElementById('tx-search').value.trim().toLowerCase();
       const y = document.getElementById('tx-filter-year').value;
       const m = document.getElementById('tx-filter-month').value;
+      const d = document.getElementById('tx-filter-day').value;
       const tipo = document.getElementById('tx-filter-tipo').value;
       const status = document.getElementById('tx-filter-status').value;
       const grupo = document.getElementById('tx-filter-grupo').value;
@@ -2014,6 +2030,7 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
       const list = state.lancamentos.filter(t => {
         if (y && (!t.data || !t.data.startsWith(y + '-'))) return false;
         if (m && (!t.data || t.data.slice(5, 7) !== m)) return false;
+        if (d && (!t.data || t.data.slice(8, 10) !== d)) return false;
         if (tipo && t.tipo !== tipo) return false;
         if (status && t.status !== status) return false;
         if (grupo && t.grupo !== grupo) return false;
@@ -2537,21 +2554,46 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
         }
       }
 
+      // Escala da barra: maior valor disponível antes das saídas em qualquer dia.
+      // Valores são normalizados para evitar NaN caso algum lançamento esteja incompleto.
+      let maxDailyAvailable = Math.max(0, Number.isFinite(running) ? running : 0);
+      let scaleRunning = Number.isFinite(running) ? running : 0;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const rec = dayMap[iso] || { in: 0, out: 0 };
+        const dayIn = Number.isFinite(Number(rec.in)) ? Number(rec.in) : 0;
+        const dayOut = Number.isFinite(Number(rec.out)) ? Number(rec.out) : 0;
+        maxDailyAvailable = Math.max(maxDailyAvailable, Math.max(0, scaleRunning + dayIn));
+        scaleRunning += dayIn - dayOut;
+      }
+
       const rows1 = [], rows2 = [];
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const rec = dayMap[iso] || { in: 0, out: 0 };
-        const ini = running;
-        const fin = ini + rec.in - rec.out;
+        const ini = Number.isFinite(Number(running)) ? Number(running) : 0;
+        const dayIn = Number.isFinite(Number(rec.in)) ? Number(rec.in) : 0;
+        const dayOut = Number.isFinite(Number(rec.out)) ? Number(rec.out) : 0;
+        const available = ini + dayIn;
+        const fin = available - dayOut;
         running = fin;
 
         const html = `
           <tr data-day="${iso}" class="hover:bg-indigo-50/50 cursor-pointer transition-colors">
             <td class="px-3 py-2 font-medium text-slate-700 whitespace-nowrap">${fmtDateBR(iso)}</td>
             <td class="px-3 py-2 text-right text-slate-600">${fmtBRL(ini)}</td>
-            <td class="px-3 py-2 text-right ${rec.in > 0 ? 'text-emerald-600 font-medium' : 'text-slate-300'}">${fmtBRL(rec.in)}</td>
-            <td class="px-3 py-2 text-right ${rec.out > 0 ? 'text-rose-600 font-medium' : 'text-slate-300'}">${fmtBRL(-rec.out)}</td>
-            <td class="px-3 py-2 text-right font-semibold ${fin >= 0 ? 'text-slate-900' : 'text-rose-600'}">${fmtBRL(fin)}</td>
+            <td class="px-3 py-2 text-right ${rec.in > 0 ? 'text-emerald-600 font-medium' : 'text-slate-300'}">
+              <button type="button" data-day-detail="Entradas" class="rounded px-1.5 py-0.5 ${rec.in > 0 ? 'hover:bg-emerald-100 hover:underline cursor-pointer' : 'cursor-default'}" ${rec.in > 0 ? '' : 'disabled'} title="${rec.in > 0 ? 'Clique para ver as entradas deste dia' : 'Sem entradas neste dia'}">${fmtBRL(rec.in)}</button>
+            </td>
+            <td class="px-3 py-2 text-right ${rec.out > 0 ? 'text-rose-600 font-medium' : 'text-slate-300'}">
+              <button type="button" data-day-detail="Saídas" class="rounded px-1.5 py-0.5 ${rec.out > 0 ? 'hover:bg-rose-100 hover:underline cursor-pointer' : 'cursor-default'}" ${rec.out > 0 ? '' : 'disabled'} title="${rec.out > 0 ? 'Clique para ver as saídas deste dia' : 'Sem saídas neste dia'}">${fmtBRL(-rec.out)}</button>
+            </td>
+            <td class="px-3 py-2 text-right font-semibold fcd-balance-cell ${fin >= 0 ? 'text-slate-900' : 'text-rose-600'}"
+                title="Disponível antes das saídas: ${fmtBRL(available)} | Saídas do dia: ${fmtBRL(dayOut)} | ${available >= dayOut ? 'Saldo cobre as saídas' : 'Saídas maiores que o disponível'}">
+              <span class="fcd-balance-bar" aria-hidden="true"
+                    style="width:${maxDailyAvailable > 0 ? Math.max(0, Math.min(100, (Math.max(0, available) / maxDailyAvailable) * 100)) : 0}%;background:${available >= dayOut ? '#2563eb' : '#dc2626'}"></span>
+              <span class="fcd-balance-value">${fmtBRL(fin)}</span>
+            </td>
           </tr>
         `;
         if (d <= 15) rows1.push(html);
@@ -2845,7 +2887,7 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
       });
 
       // Lancamentos filters
-      ['tx-search', 'tx-filter-year', 'tx-filter-month', 'tx-filter-tipo', 'tx-filter-status', 'tx-filter-grupo', 'tx-filter-subgrupo', 'tx-filter-banco', 'tx-sort'].forEach(id => {
+      ['tx-search', 'tx-filter-year', 'tx-filter-month', 'tx-filter-day', 'tx-filter-tipo', 'tx-filter-status', 'tx-filter-grupo', 'tx-filter-subgrupo', 'tx-filter-banco', 'tx-sort'].forEach(id => {
         const ev = id === 'tx-search' ? 'input' : 'change';
         document.getElementById(id).addEventListener(ev, () => {
           state.txPage = 1;
@@ -2854,7 +2896,7 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
       });
 
       document.getElementById('tx-clear-filters').addEventListener('click', () => {
-        ['tx-search', 'tx-filter-year', 'tx-filter-month', 'tx-filter-tipo', 'tx-filter-status', 'tx-filter-grupo', 'tx-filter-subgrupo', 'tx-filter-banco'].forEach(id => {
+        ['tx-search', 'tx-filter-year', 'tx-filter-month', 'tx-filter-day', 'tx-filter-tipo', 'tx-filter-status', 'tx-filter-grupo', 'tx-filter-subgrupo', 'tx-filter-banco'].forEach(id => {
           document.getElementById(id).value = '';
         });
         state.txPage = 1;
@@ -2949,8 +2991,10 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
           const tr = e.target.closest('tr[data-day]');
           if (!tr) return;
           const day = tr.dataset.day;
-          const items = state.lancamentos.filter(t => t.data === day);
-          document.getElementById('modal-day-title').textContent = `Lançamentos de ${fmtDateBR(day)}`;
+          const detailButton = e.target.closest('button[data-day-detail]');
+          const kind = detailButton ? detailButton.dataset.dayDetail : '';
+          const items = state.lancamentos.filter(t => t.data === day && (!kind || t.tipo === kind));
+          document.getElementById('modal-day-title').textContent = `${kind || 'Lançamentos'} de ${fmtDateBR(day)}`;
           document.getElementById('modal-day-body').innerHTML = items.length
             ? items.map(t => `
                 <div class="flex items-center justify-between p-3 rounded-lg border border-slate-200 bg-slate-50">
@@ -3696,6 +3740,7 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
             document.getElementById('tx-search').value = '';
             document.getElementById('tx-filter-year').value = '';
             document.getElementById('tx-filter-month').value = '';
+            document.getElementById('tx-filter-day').value = '';
             document.getElementById('tx-filter-tipo').value = '';
             document.getElementById('tx-filter-status').value = effectiveType === 'extrato' ? 'Realizado' : 'Previsto';
             document.getElementById('tx-filter-grupo').value = '';
