@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<!-- saved from url=(0053)file:///C:/Users/LarBrilho/Downloads/index%20(1).html -->
-<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fluxo de Caixa &amp; DRE Gerencial</title>
-  <script src="./Fluxo de Caixa &amp; DRE Gerencial_files/3.4.17"></script>
-  <script src="./Fluxo de Caixa &amp; DRE Gerencial_files/chart.umd.min.js.download"></script>
-  <script src="./Fluxo de Caixa &amp; DRE Gerencial_files/lucide.min.js.download"></script>
-  <script src="./Fluxo de Caixa &amp; DRE Gerencial_files/xlsx.full.min.js.download"></script>
-  <script src="./Fluxo de Caixa &amp; DRE Gerencial_files/supabase-js@2"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com/">
-  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link href="./Fluxo de Caixa &amp; DRE Gerencial_files/css2" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -22,7 +22,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.left-0{left:0px}.left-3{left:0.75rem}.top-0{top:0px}.top-2\.5{top:0.625rem}.bottom-4{bottom:1rem}.right-4{right:1rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.mb-1{margin-bottom:0.25rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mr-1{margin-right:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-64{height:16rem}.h-72{height:18rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.h-1\.5{height:0.375rem}.max-h-\[72vh\]{max-height:72vh}.max-h-\[420px\]{max-height:420px}.max-h-\[75vh\]{max-height:75vh}.max-h-\[85vh\]{max-height:85vh}.max-h-\[92vh\]{max-height:92vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-16{width:4rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-28{width:7rem}.w-3\.5{width:0.875rem}.w-32{width:8rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.w-48{width:12rem}.min-w-0{min-width:0px}.min-w-\[140px\]{min-width:140px}.max-w-7xl{max-width:80rem}.max-w-full{max-width:100%}.max-w-2xl{max-width:42rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/60{border-color:rgb(226 232 240 / 0.6)}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-teal-200{--tw-border-opacity:1;border-color:rgb(153 246 228 / var(--tw-border-opacity, 1))}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199 / var(--tw-border-opacity, 1))}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229 / var(--tw-border-opacity, 1))}.border-rose-100{--tw-border-opacity:1;border-color:rgb(255 228 230 / var(--tw-border-opacity, 1))}.border-slate-200\/70{border-color:rgb(226 232 240 / 0.7)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-50\/70{background-color:rgb(255 251 235 / 0.7)}.bg-amber-50\/80{background-color:rgb(255 251 235 / 0.8)}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/70{background-color:rgb(238 242 255 / 0.7)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-100\/90{background-color:rgb(241 245 249 / 0.9)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.bg-indigo-50\/60{background-color:rgb(238 242 255 / 0.6)}.bg-rose-50\/40{background-color:rgb(255 241 242 / 0.4)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250 / var(--tw-bg-opacity, 1))}.bg-teal-50\/40{background-color:rgb(240 253 250 / 0.4)}.bg-teal-50\/70{background-color:rgb(240 253 250 / 0.7)}.bg-teal-500{--tw-bg-opacity:1;background-color:rgb(20 184 166 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-indigo-50\/80{--tw-gradient-from:rgb(238 242 255 / 0.8) var(--tw-gradient-from-position);--tw-gradient-to:rgb(238 242 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-white{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-emerald-50\/50{--tw-gradient-to:rgb(236 253 245 / 0.5) var(--tw-gradient-to-position)}.to-violet-600{--tw-gradient-to:#7c3aed var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-2{padding:0.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2\.5{padding-bottom:0.625rem}.pb-3{padding-bottom:0.75rem}.pl-9{padding-left:2.25rem}.pr-3{padding-right:0.75rem}.pt-0\.5{padding-top:0.125rem}.pt-3{padding-top:0.75rem}.pt-2{padding-top:0.5rem}.pr-2{padding-right:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[10px\]{font-size:10px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-indigo-950{--tw-text-opacity:1;color:rgb(30 27 75 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-teal-600{--tw-text-opacity:1;color:rgb(13 148 136 / var(--tw-text-opacity, 1))}.text-teal-900{--tw-text-opacity:1;color:rgb(19 78 74 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-indigo-500\/20{--tw-shadow-color:rgb(99 102 241 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-shadow{transition-property:box-shadow;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.file\:mr-3::file-selector-button{margin-right:0.75rem}.file\:rounded-lg::file-selector-button{border-radius:0.5rem}.file\:border-0::file-selector-button{border-width:0px}.file\:bg-indigo-600::file-selector-button{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.file\:bg-teal-600::file-selector-button{--tw-bg-opacity:1;background-color:rgb(13 148 136 / var(--tw-bg-opacity, 1))}.file\:px-3\.5::file-selector-button{padding-left:0.875rem;padding-right:0.875rem}.file\:px-4::file-selector-button{padding-left:1rem;padding-right:1rem}.file\:py-2::file-selector-button{padding-top:0.5rem;padding-bottom:0.5rem}.file\:text-xs::file-selector-button{font-size:0.75rem;line-height:1rem}.file\:font-semibold::file-selector-button{font-weight:600}.file\:text-white::file-selector-button{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-50:hover{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-100\/70:hover{background-color:rgb(254 243 199 / 0.7)}.hover\:bg-rose-100\/70:hover{background-color:rgb(255 228 230 / 0.7)}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/60:hover{background-color:rgb(255 255 255 / 0.6)}.hover\:text-indigo-600:hover{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.hover\:text-indigo-800:hover{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:file\:bg-indigo-700::file-selector-button:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:file\:bg-teal-700::file-selector-button:hover{--tw-bg-opacity:1;background-color:rgb(15 118 110 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}.focus\:ring-teal-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(20 184 166 / var(--tw-ring-opacity, 1))}.disabled\:opacity-40:disabled{opacity:0.4}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:block{display:block}.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:col-span-2{grid-column:span 2 / span 2}.md\:inline{display:inline}.md\:inline-flex{display:inline-flex}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}}</style></head>
+</head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
   <!-- Top Header -->
@@ -30,7 +30,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="wallet" class="lucide lucide-wallet w-5 h-5"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>
+          <i data-lucide="wallet" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">Fluxo de Caixa</h1>
@@ -40,37 +40,37 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <button id="btn-initial-balance" type="button" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors" title="Definir Saldo Inicial Base">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="landmark" class="lucide lucide-landmark w-3.5 h-3.5 text-indigo-600"><line x1="3" x2="21" y1="22" y2="22"></line><line x1="6" x2="6" y1="18" y2="11"></line><line x1="10" x2="10" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="11"></line><line x1="18" x2="18" y1="18" y2="11"></line><polygon points="12 2 20 7 4 7"></polygon></svg>
+          <i data-lucide="landmark" class="w-3.5 h-3.5 text-indigo-600"></i>
           <span>Saldo Base:</span>
-          <strong id="header-initial-balance" class="tabular-nums text-slate-900">R$&nbsp;0,00</strong>
+          <strong id="header-initial-balance" class="tabular-nums text-slate-900">R$ 0,00</strong>
         </button>
 
         <button id="btn-import-csv" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 rounded-lg transition-colors" title="Importar Planilha Atualizada (.xlsx ou .csv)">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-up" class="lucide lucide-file-up w-4 h-4 text-indigo-600"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M12 12v6"></path><path d="m15 15-3-3-3 3"></path></svg>
+          <i data-lucide="file-up" class="w-4 h-4 text-indigo-600"></i>
           <span class="hidden sm:inline">Importar Planilha</span>
         </button>
 
         <button id="btn-export-csv" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors" title="Exportar Lançamentos (CSV)">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" class="lucide lucide-download w-4 h-4 text-slate-500"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+          <i data-lucide="download" class="w-4 h-4 text-slate-500"></i>
           <span class="hidden sm:inline">Exportar</span>
         </button>
 
         <button id="btn-delete-data" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 rounded-lg transition-colors" title="Excluir lançamentos ou limpar dados">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" class="lucide lucide-trash-2 w-4 h-4 text-rose-600"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg>
+          <i data-lucide="trash-2" class="w-4 h-4 text-rose-600"></i>
           <span class="hidden sm:inline">Excluir</span>
         </button>
 
         <button id="btn-cloud" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors" title="Sincronização na Nuvem (PC + Celular)">
-          <span id="cloud-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span class="hidden md:inline" id="cloud-btn-lbl">Nuvem OK</span>
+          <span id="cloud-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span class="hidden md:inline" id="cloud-btn-lbl">Nuvem</span>
         </button>
 
         <button id="btn-help" type="button" class="inline-flex items-center justify-center w-8 h-8 text-slate-500 hover:text-indigo-600 bg-slate-100 hover:bg-indigo-50 rounded-lg transition-colors" title="Guia Rápido de Uso">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="help-circle" class="lucide lucide-help-circle w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>
+          <i data-lucide="help-circle" class="w-4 h-4"></i>
         </button>
 
         <button id="btn-new-tx" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-colors">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus w-4 h-4"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+          <i data-lucide="plus" class="w-4 h-4"></i>
           <span>Novo Lançamento</span>
         </button>
       </div>
@@ -79,26 +79,26 @@
     <!-- Navigation Tabs -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-2.5 pt-0.5">
       <nav id="main-tabs" class="inline-flex max-w-full items-center gap-1 overflow-x-auto no-scrollbar bg-slate-100/90 p-1 rounded-xl border border-slate-200/60" aria-label="Abas principais">
-        <button data-tab="dashboard" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 bg-white text-indigo-700 shadow-xs border border-slate-200/70 transition-all">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layout-dashboard" class="lucide lucide-layout-dashboard w-4 h-4"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg> Dashboard
+        <button data-tab="dashboard" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition-colors">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
         </button>
-        <button data-tab="lancamentos" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="list-ordered" class="lucide lucide-list-ordered w-4 h-4"><path d="M10 12h11"></path><path d="M10 18h11"></path><path d="M10 6h11"></path><path d="M4 10h2"></path><path d="M4 6h1v4"></path><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg> Lançamentos
+        <button data-tab="lancamentos" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition-colors">
+          <i data-lucide="list-ordered" class="w-4 h-4"></i> Lançamentos
         </button>
-        <button data-tab="resultados" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="table-2" class="lucide lucide-table-2 w-4 h-4"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"></path></svg> Resultados (DRE)
+        <button data-tab="resultados" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition-colors">
+          <i data-lucide="table-2" class="w-4 h-4"></i> Resultados (DRE)
         </button>
-        <button data-tab="fcmensal" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-range" class="lucide lucide-calendar-range w-4 h-4"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4"></path><path d="M3 10h18"></path><path d="M8 2v4"></path><path d="M17 14h-6"></path><path d="M13 18H7"></path><path d="M7 14h.01"></path><path d="M17 18h.01"></path></svg> FC Mensal
+        <button data-tab="fcmensal" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition-colors">
+          <i data-lucide="calendar-range" class="w-4 h-4"></i> FC Mensal
         </button>
-        <button data-tab="fcdiario" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-days" class="lucide lucide-calendar-days w-4 h-4"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg> FC Diário
+        <button data-tab="fcdiario" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition-colors">
+          <i data-lucide="calendar-days" class="w-4 h-4"></i> FC Diário
         </button>
-        <button data-tab="agendastone" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="credit-card" class="lucide lucide-credit-card w-4 h-4"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg> Agenda &amp; Stone
+        <button data-tab="agendastone" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition-colors">
+          <i data-lucide="credit-card" class="w-4 h-4"></i> Agenda &amp; Stone
         </button>
-        <button data-tab="planocontas" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="folder-tree" class="lucide lucide-folder-tree w-4 h-4"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"></path><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"></path><path d="M3 5a2 2 0 0 0 2 2h3"></path><path d="M3 3v13a2 2 0 0 0 2 2h3"></path></svg> Plano de Contas
+        <button data-tab="planocontas" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition-colors">
+          <i data-lucide="folder-tree" class="w-4 h-4"></i> Plano de Contas
         </button>
       </nav>
     </div>
@@ -117,11 +117,11 @@
         <div class="flex flex-wrap items-center gap-2.5">
           <div class="flex items-center gap-1.5">
             <label for="dash-year" class="text-xs font-medium text-slate-600">Ano:</label>
-            <select id="dash-year" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"><option value="2027">2027</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select>
+            <select id="dash-year" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"></select>
           </div>
           <div class="flex items-center gap-1.5">
             <label for="dash-month" class="text-xs font-medium text-slate-600">Mês:</label>
-            <select id="dash-month" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"><option value="1">Janeiro</option><option value="2">Fevereiro</option><option value="3">Março</option><option value="4">Abril</option><option value="5">Maio</option><option value="6">Junho</option><option value="7">Julho</option><option value="8">Agosto</option><option value="9">Setembro</option><option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option></select>
+            <select id="dash-month" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"></select>
           </div>
           <div class="flex items-center gap-1.5">
             <label for="dash-status" class="text-xs font-medium text-slate-600">Status:</label>
@@ -139,73 +139,73 @@
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow duration-200">
           <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>Receitas do Mês</span>
-            <span class="p-1.5 rounded-md bg-emerald-50 text-emerald-600"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up w-4 h-4"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span>
+            <span class="p-1.5 rounded-md bg-emerald-50 text-emerald-600"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
           </div>
-          <div id="kpi-rec-mes" class="text-xl font-bold text-emerald-600 tabular-nums">R$&nbsp;18.487,87</div>
-          <div id="kpi-rec-mes-sub" class="text-xs text-slate-400 mt-1">Novembro de 2026</div>
+          <div id="kpi-rec-mes" class="text-xl font-bold text-emerald-600 tabular-nums">R$ 0,00</div>
+          <div id="kpi-rec-mes-sub" class="text-xs text-slate-400 mt-1">Entradas no mês</div>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow duration-200">
           <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>Despesas do Mês</span>
-            <span class="p-1.5 rounded-md bg-rose-50 text-rose-600"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-down" class="lucide lucide-trending-down w-4 h-4"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline><polyline points="16 17 22 17 22 11"></polyline></svg></span>
+            <span class="p-1.5 rounded-md bg-rose-50 text-rose-600"><i data-lucide="trending-down" class="w-4 h-4"></i></span>
           </div>
-          <div id="kpi-desp-mes" class="text-xl font-bold text-rose-600 tabular-nums">-R$&nbsp;24.997,62</div>
-          <div id="kpi-desp-mes-sub" class="text-xs text-slate-400 mt-1">Novembro de 2026</div>
+          <div id="kpi-desp-mes" class="text-xl font-bold text-rose-600 tabular-nums">R$ 0,00</div>
+          <div id="kpi-desp-mes-sub" class="text-xs text-slate-400 mt-1">Saídas no mês</div>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow duration-200">
           <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>Resultado do Mês</span>
-            <span class="p-1.5 rounded-md bg-indigo-50 text-indigo-600"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="scale" class="lucide lucide-scale w-4 h-4"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg></span>
+            <span class="p-1.5 rounded-md bg-indigo-50 text-indigo-600"><i data-lucide="scale" class="w-4 h-4"></i></span>
           </div>
-          <div id="kpi-res-mes" class="text-xl font-bold tabular-nums text-rose-600">-R$&nbsp;6.509,75</div>
+          <div id="kpi-res-mes" class="text-xl font-bold tabular-nums">R$ 0,00</div>
           <div class="text-xs text-slate-400 mt-1">Receitas − Despesas</div>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow duration-200">
           <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>Saldo em Caixa Hoje</span>
-            <span class="p-1.5 rounded-md bg-amber-50 text-amber-600"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="piggy-bank" class="lucide lucide-piggy-bank w-4 h-4"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"></path><path d="M2 9v1c0 1.1.9 2 2 2h1"></path><path d="M16 11h.01"></path></svg></span>
+            <span class="p-1.5 rounded-md bg-amber-50 text-amber-600"><i data-lucide="piggy-bank" class="w-4 h-4"></i></span>
           </div>
-          <div id="kpi-saldo-hoje" class="text-xl font-bold tabular-nums text-slate-900">R$&nbsp;14.123,87</div>
-          <div id="kpi-saldo-hoje-sub" class="text-xs text-slate-400 mt-1">Ref.: 30/11/2026</div>
+          <div id="kpi-saldo-hoje" class="text-xl font-bold tabular-nums">R$ 0,00</div>
+          <div id="kpi-saldo-hoje-sub" class="text-xs text-slate-400 mt-1">Acumulado até hoje</div>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow duration-200">
           <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>Receita do Ano</span>
-            <span class="p-1.5 rounded-md bg-emerald-50 text-emerald-600"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" class="lucide lucide-arrow-up-right w-4 h-4"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+            <span class="p-1.5 rounded-md bg-emerald-50 text-emerald-600"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
           </div>
-          <div id="kpi-rec-ano" class="text-xl font-bold text-emerald-600 tabular-nums">R$&nbsp;277.335,30</div>
-          <div id="kpi-rec-ano-sub" class="text-xs text-slate-400 mt-1">Ano 2026</div>
+          <div id="kpi-rec-ano" class="text-xl font-bold text-emerald-600 tabular-nums">R$ 0,00</div>
+          <div id="kpi-rec-ano-sub" class="text-xs text-slate-400 mt-1">Total anual</div>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow duration-200">
           <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>Despesa do Ano</span>
-            <span class="p-1.5 rounded-md bg-rose-50 text-rose-600"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-down-right" class="lucide lucide-arrow-down-right w-4 h-4"><path d="m7 7 10 10"></path><path d="M17 7v10H7"></path></svg></span>
+            <span class="p-1.5 rounded-md bg-rose-50 text-rose-600"><i data-lucide="arrow-down-right" class="w-4 h-4"></i></span>
           </div>
-          <div id="kpi-desp-ano" class="text-xl font-bold text-rose-600 tabular-nums">-R$&nbsp;290.911,22</div>
-          <div id="kpi-desp-ano-sub" class="text-xs text-slate-400 mt-1">Ano 2026</div>
+          <div id="kpi-desp-ano" class="text-xl font-bold text-rose-600 tabular-nums">R$ 0,00</div>
+          <div id="kpi-desp-ano-sub" class="text-xs text-slate-400 mt-1">Total anual</div>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow duration-200">
           <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>Resultado do Ano</span>
-            <span class="p-1.5 rounded-md bg-indigo-50 text-indigo-600"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bar-chart-3" class="lucide lucide-bar-chart-3 w-4 h-4"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg></span>
+            <span class="p-1.5 rounded-md bg-indigo-50 text-indigo-600"><i data-lucide="bar-chart-3" class="w-4 h-4"></i></span>
           </div>
-          <div id="kpi-res-ano" class="text-xl font-bold tabular-nums text-rose-600">-R$&nbsp;13.575,92</div>
+          <div id="kpi-res-ano" class="text-xl font-bold tabular-nums">R$ 0,00</div>
           <div class="text-xs text-slate-400 mt-1">Superávit / Déficit anual</div>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow duration-200">
           <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>Previsão Caixa (30 dias)</span>
-            <span class="p-1.5 rounded-md bg-sky-50 text-sky-600"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="compass" class="lucide lucide-compass w-4 h-4"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path><circle cx="12" cy="12" r="10"></circle></svg></span>
+            <span class="p-1.5 rounded-md bg-sky-50 text-sky-600"><i data-lucide="compass" class="w-4 h-4"></i></span>
           </div>
-          <div id="kpi-prev-30" class="text-xl font-bold tabular-nums text-sky-700">R$&nbsp;1.065,94</div>
-          <div id="kpi-prev-30-sub" class="text-xs text-slate-400 mt-1">Até 30/12/2026</div>
+          <div id="kpi-prev-30" class="text-xl font-bold tabular-nums">R$ 0,00</div>
+          <div id="kpi-prev-30-sub" class="text-xs text-slate-400 mt-1">Projetado hoje + 30d</div>
         </div>
       </div>
 
@@ -213,38 +213,38 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div id="card-lucro-mes" class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition-shadow duration-200 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div id="lucro-mes-icon-wrap" class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-rose-50 text-rose-600">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="badge-dollar-sign" class="lucide lucide-badge-dollar-sign w-5 h-5"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><path d="M12 18V6"></path></svg>
+            <div id="lucro-mes-icon-wrap" class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <i data-lucide="badge-dollar-sign" class="w-5 h-5"></i>
             </div>
             <div>
               <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">
                 Indicador de Lucro do Mês (<span id="lucro-mes-ref">Novembro/2026</span>)
               </div>
               <div class="flex items-baseline gap-2.5 mt-0.5">
-                <span id="lucro-mes-val" class="text-xl font-bold tabular-nums text-rose-600">-R$&nbsp;6.509,75</span>
-                <span id="lucro-mes-margem" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">Margem: -35,2%</span>
+                <span id="lucro-mes-val" class="text-xl font-bold tabular-nums">R$ 0,00</span>
+                <span id="lucro-mes-margem" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">Margem: 0,0%</span>
               </div>
             </div>
           </div>
-          <span id="lucro-mes-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg shrink-0 bg-rose-100 text-rose-800">Prejuízo</span>
+          <span id="lucro-mes-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">-</span>
         </div>
 
         <div id="card-lucro-ano" class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition-shadow duration-200 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div id="lucro-ano-icon-wrap" class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-rose-50 text-rose-600">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="line-chart" class="lucide lucide-line-chart w-5 h-5"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+            <div id="lucro-ano-icon-wrap" class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <i data-lucide="line-chart" class="w-5 h-5"></i>
             </div>
             <div>
               <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">
                 Indicador de Lucro do Ano (<span id="lucro-ano-ref">2026</span>)
               </div>
               <div class="flex items-baseline gap-2.5 mt-0.5">
-                <span id="lucro-ano-val" class="text-xl font-bold tabular-nums text-rose-600">-R$&nbsp;13.575,92</span>
-                <span id="lucro-ano-margem" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">Margem: -4,9%</span>
+                <span id="lucro-ano-val" class="text-xl font-bold tabular-nums">R$ 0,00</span>
+                <span id="lucro-ano-margem" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">Margem: 0,0%</span>
               </div>
             </div>
           </div>
-          <span id="lucro-ano-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg shrink-0 bg-rose-100 text-rose-800">Prejuízo</span>
+          <span id="lucro-ano-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">-</span>
         </div>
       </div>
 
@@ -252,15 +252,15 @@
       <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition-shadow duration-200 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="receipt" class="lucide lucide-receipt w-5 h-5"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><path d="M12 17.5v-11"></path></svg>
+            <i data-lucide="receipt" class="w-5 h-5"></i>
           </div>
           <div>
             <div class="text-xs font-semibold uppercase tracking-wide text-amber-800">
               Taxas Já Pagas no Mês (<span id="kpi-taxas-mes-ref">Novembro/2026</span>)
             </div>
             <div class="flex flex-wrap items-baseline gap-3 mt-0.5">
-              <span id="kpi-taxas-pagas" class="text-xl font-bold text-amber-950 tabular-nums">R$&nbsp;34,36</span>
-              <span id="kpi-taxas-detalhe" class="text-xs text-amber-800">Cartão: R$&nbsp;0,00 • Tarifas: R$&nbsp;34,36 • Juros/Multas: R$&nbsp;0,00</span>
+              <span id="kpi-taxas-pagas" class="text-xl font-bold text-amber-950 tabular-nums">R$ 0,00</span>
+              <span id="kpi-taxas-detalhe" class="text-xs text-amber-800">Cartão: R$ 0,00 • Tarifas: R$ 0,00 • Juros/Multas: R$ 0,00</span>
               <span id="kpi-taxas-mdr" class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900 hidden">MDR Agenda: R$ 0,00</span>
             </div>
           </div>
@@ -279,12 +279,12 @@
               Meta de Equilíbrio Total do Mês — Cobre Tudo (<span id="dash-pe-ref">Novembro/2026</span>)
             </span>
           </div>
-          <span id="dash-pe-summary" class="text-xs font-medium text-slate-600 tabular-nums">Faturado: R$&nbsp;18.487,87 / Equilíbrio Total: R$&nbsp;36.538,07 (51%)</span>
+          <span id="dash-pe-summary" class="text-xs font-medium text-slate-600 tabular-nums">Faturado: R$ 0,00 / Meta Operacional: R$ 0,00</span>
         </div>
         <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-          <div id="dash-pe-bar" class="h-full rounded-full transition-all duration-300 bg-indigo-600" style="width: 50.6%;"></div>
+          <div id="dash-pe-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
-        <div id="dash-pe-hint" class="text-[11px] text-slate-500">Faltam R$&nbsp;18.050,20 em vendas operacionais para cobrir variáveis, fixos (R$&nbsp;5.980,41) e não op./empréstimos (R$&nbsp;1.815,79) de Novembro (margem média anual: 21,3%).</div>
+        <div id="dash-pe-hint" class="text-[11px] text-slate-500"></div>
       </div>
 
       <!-- Consultor IA: Sugestões para Melhorar as Metas -->
@@ -292,56 +292,16 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles w-4 h-4"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
             </div>
             <div>
               <h3 class="text-sm font-semibold text-slate-900">Consultor IA — Plano de Ação (<span id="ai-period-lbl">Novembro/2026</span>)</h3>
               <p class="text-[11px] text-slate-500">Diagnóstico automático com base nos seus custos, margem, taxas e agenda de caixa</p>
             </div>
           </div>
-          <span id="ai-health-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Abaixo do Equilíbrio</span>
+          <span id="ai-health-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">Analisando...</span>
         </div>
-        <div id="ai-suggestions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div class="p-3.5 rounded-xl border bg-white border-indigo-100 text-indigo-600 shadow-2xs flex items-start gap-3">
-          <div class="p-2 rounded-lg bg-slate-50 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up w-4 h-4"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
-          </div>
-          <div class="min-w-0">
-            <div class="text-xs font-semibold text-slate-900">Ação Imediata de Vendas</div>
-            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Faltam <strong>R$&nbsp;18.050,20</strong> para bater o equilíbrio total. Com <strong>1 dia(s)</strong> no período, sua meta é vender <strong>R$&nbsp;18.050,20/dia</strong> (ou focar em combos de maior margem).</p>
-          </div>
-        </div>
-      
-        <div class="p-3.5 rounded-xl border bg-white border-emerald-100 text-emerald-600 shadow-2xs flex items-start gap-3">
-          <div class="p-2 rounded-lg bg-slate-50 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sliders" class="lucide lucide-sliders w-4 h-4"><line x1="4" x2="4" y1="21" y2="14"></line><line x1="4" x2="4" y1="10" y2="3"></line><line x1="12" x2="12" y1="21" y2="12"></line><line x1="12" x2="12" y1="8" y2="3"></line><line x1="20" x2="20" y1="21" y2="16"></line><line x1="20" x2="20" y1="12" y2="3"></line><line x1="2" x2="6" y1="14" y2="14"></line><line x1="10" x2="14" y1="8" y2="8"></line><line x1="18" x2="22" y1="16" y2="16"></line></svg>
-          </div>
-          <div class="min-w-0">
-            <div class="text-xs font-semibold text-slate-900">Ganho de Margem (+3% reduz a meta)</div>
-            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Sua margem média é <strong>21,3%</strong>. Se melhorar em 3 p.p. (renegociando <strong>Fornecedor de Mercadoria (R$&nbsp;16.065,78)</strong> ou ajustando preços), seu equilíbrio cai <strong>R$&nbsp;4.503,98</strong>.</p>
-          </div>
-        </div>
-      
-        <div class="p-3.5 rounded-xl border bg-white border-amber-100 text-amber-600 shadow-2xs flex items-start gap-3">
-          <div class="p-2 rounded-lg bg-slate-50 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="scissors" class="lucide lucide-scissors w-4 h-4"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></svg>
-          </div>
-          <div class="min-w-0">
-            <div class="text-xs font-semibold text-slate-900">Efeito Multiplicador nos Custos Fixos</div>
-            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Seus fixos + empréstimos somam <strong>R$&nbsp;7.796,20</strong>. Cada <strong>R$ 500,00</strong> economizados nessa estrutura reduz a necessidade de vendas em <strong>R$&nbsp;2.343,33/mês</strong>.</p>
-          </div>
-        </div>
-      
-        <div class="p-3.5 rounded-xl border bg-white border-rose-100 text-rose-600 shadow-2xs flex items-start gap-3">
-          <div class="p-2 rounded-lg bg-slate-50 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="alert-triangle" class="lucide lucide-alert-triangle w-4 h-4"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
-          </div>
-          <div class="min-w-0">
-            <div class="text-xs font-semibold text-slate-900">Alerta de Caixa para os Próximos 30 Dias</div>
-            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Sua previsão de caixa em 30 dias cai para <strong>R$&nbsp;1.065,94</strong> (hoje: R$&nbsp;14.123,87). Revise contas a pagar na aba <strong>Agenda &amp; Stone</strong> e priorize vendas à vista/Pix.</p>
-          </div>
-        </div>
-      </div>
+        <div id="ai-suggestions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 
         <!-- Chat / Perguntas ao Consultor IA -->
         <div class="pt-3 border-t border-indigo-100 space-y-2.5">
@@ -354,9 +314,9 @@
           </div>
 
           <form id="ai-chat-form" class="flex items-center gap-2">
-            <input id="ai-chat-input" type="text" placeholder="Pergunte sobre metas, lucro, despesas, taxas, Stone ou contas a pagar..." class="flex-1 text-xs sm:text-sm bg-white border border-indigo-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <input id="ai-chat-input" type="text" placeholder="Pergunte sobre metas, lucro, despesas, taxas, Stone ou contas a pagar..." class="flex-1 text-xs sm:text-sm bg-white border border-indigo-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
             <button type="submit" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs transition-colors shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" class="lucide lucide-send w-3.5 h-3.5"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
               <span>Perguntar</span>
             </button>
           </form>
@@ -373,7 +333,7 @@
             <span class="text-xs text-slate-400">Visão Mensal</span>
           </div>
           <div class="relative h-72">
-            <canvas id="chart-rec-desp" style="box-sizing: border-box; display: block; height: 288px; width: 590px;" width="590" height="288"></canvas>
+            <canvas id="chart-rec-desp"></canvas>
           </div>
         </div>
 
@@ -383,7 +343,7 @@
             <span id="chart-donut-subtitle" class="text-xs text-slate-400">Novembro/2026</span>
           </div>
           <div class="relative h-72">
-            <canvas id="chart-desp-grupo" style="box-sizing: border-box; display: block; height: 288px; width: 262px;" width="262" height="288"></canvas>
+            <canvas id="chart-desp-grupo"></canvas>
           </div>
         </div>
       </div>
@@ -394,7 +354,7 @@
           <span class="text-xs text-slate-400">Saldo Final Acumulado por Mês</span>
         </div>
         <div class="relative h-72">
-          <canvas id="chart-saldo-caixa" style="box-sizing: border-box; display: block; height: 288px; width: 919px;" width="919" height="288"></canvas>
+          <canvas id="chart-saldo-caixa"></canvas>
         </div>
       </div>
 
@@ -404,44 +364,14 @@
             <h3 class="text-sm font-semibold text-slate-900">Top 5 Maiores Categorias de Saída</h3>
             <span class="dash-month-year-lbl text-xs text-slate-400">Novembro/2026</span>
           </div>
-          <div id="dash-top-subgrupos" class="space-y-2.5 text-xs"><div>
-            <div class="flex justify-between mb-1"><span class="font-medium text-slate-700 truncate pr-2">Fornecedor de Mercadoria</span><span class="font-semibold text-slate-900 tabular-nums shrink-0">R$&nbsp;16.065,78 <span class="text-slate-400 font-normal">(64.3%)</span></span></div>
-            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-rose-500 rounded-full" style="width:100.0%"></div></div>
-          </div><div>
-            <div class="flex justify-between mb-1"><span class="font-medium text-slate-700 truncate pr-2">Pró-Labore Sócios</span><span class="font-semibold text-slate-900 tabular-nums shrink-0">R$&nbsp;3.240,00 <span class="text-slate-400 font-normal">(13.0%)</span></span></div>
-            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-rose-500 rounded-full" style="width:20.2%"></div></div>
-          </div><div>
-            <div class="flex justify-between mb-1"><span class="font-medium text-slate-700 truncate pr-2">Parcela Empréstimo</span><span class="font-semibold text-slate-900 tabular-nums shrink-0">R$&nbsp;1.684,31 <span class="text-slate-400 font-normal">(6.7%)</span></span></div>
-            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-rose-500 rounded-full" style="width:10.5%"></div></div>
-          </div><div>
-            <div class="flex justify-between mb-1"><span class="font-medium text-slate-700 truncate pr-2">Encargos Sociais</span><span class="font-semibold text-slate-900 tabular-nums shrink-0">R$&nbsp;886,31 <span class="text-slate-400 font-normal">(3.5%)</span></span></div>
-            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-rose-500 rounded-full" style="width:5.5%"></div></div>
-          </div><div>
-            <div class="flex justify-between mb-1"><span class="font-medium text-slate-700 truncate pr-2">Aluguel</span><span class="font-semibold text-slate-900 tabular-nums shrink-0">R$&nbsp;800,00 <span class="text-slate-400 font-normal">(3.2%)</span></span></div>
-            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-rose-500 rounded-full" style="width:5.0%"></div></div>
-          </div></div>
+          <div id="dash-top-subgrupos" class="space-y-2.5 text-xs"></div>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow duration-200">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-semibold text-slate-900">Top 5 Fornecedores / Destinos</h3>
             <span class="dash-month-year-lbl text-xs text-slate-400">Novembro/2026</span>
           </div>
-          <div id="dash-top-fornecedores" class="space-y-2.5 text-xs"><div>
-            <div class="flex justify-between mb-1"><span class="font-medium text-slate-700 truncate pr-2">Compra Vonixx</span><span class="font-semibold text-slate-900 tabular-nums shrink-0">R$&nbsp;9.434,12 <span class="text-slate-400 font-normal">(37.7%)</span></span></div>
-            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width:100.0%"></div></div>
-          </div><div>
-            <div class="flex justify-between mb-1"><span class="font-medium text-slate-700 truncate pr-2">Pró-labore</span><span class="font-semibold text-slate-900 tabular-nums shrink-0">R$&nbsp;3.240,00 <span class="text-slate-400 font-normal">(13.0%)</span></span></div>
-            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width:34.3%"></div></div>
-          </div><div>
-            <div class="flex justify-between mb-1"><span class="font-medium text-slate-700 truncate pr-2">compra vonixx</span><span class="font-semibold text-slate-900 tabular-nums shrink-0">R$&nbsp;1.781,94 <span class="text-slate-400 font-normal">(7.1%)</span></span></div>
-            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width:18.9%"></div></div>
-          </div><div>
-            <div class="flex justify-between mb-1"><span class="font-medium text-slate-700 truncate pr-2">Compra Nitro</span><span class="font-semibold text-slate-900 tabular-nums shrink-0">R$&nbsp;1.595,88 <span class="text-slate-400 font-normal">(6.4%)</span></span></div>
-            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width:16.9%"></div></div>
-          </div><div>
-            <div class="flex justify-between mb-1"><span class="font-medium text-slate-700 truncate pr-2">Compra Kers</span><span class="font-semibold text-slate-900 tabular-nums shrink-0">R$&nbsp;1.585,16 <span class="text-slate-400 font-normal">(6.3%)</span></span></div>
-            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width:16.8%"></div></div>
-          </div></div>
+          <div id="dash-top-fornecedores" class="space-y-2.5 text-xs"></div>
         </div>
       </div>
     </section>
@@ -472,11 +402,15 @@
       <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow duration-200 space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
           <div class="lg:col-span-2 relative">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="lucide lucide-search w-4 h-4 text-slate-400 absolute left-3 top-2.5"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-            <input id="tx-search" type="text" placeholder="Buscar cliente, produto, observações..." class="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+            <input id="tx-search" type="text" placeholder="Buscar cliente, produto, observações..." class="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
           </div>
-          <select id="tx-filter-year" class="text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"><option value="">Todos os Anos</option><option value="2027">2027</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select>
-          <select id="tx-filter-month" class="text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"><option value="">Todos os Meses</option><option value="01">Janeiro</option><option value="02">Fevereiro</option><option value="03">Março</option><option value="04">Abril</option><option value="05">Maio</option><option value="06">Junho</option><option value="07">Julho</option><option value="08">Agosto</option><option value="09">Setembro</option><option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option></select>
+          <select id="tx-filter-year" class="text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <option value="">Todos os Anos</option>
+          </select>
+          <select id="tx-filter-month" class="text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <option value="">Todos os Meses</option>
+          </select>
           <select id="tx-filter-tipo" class="text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
             <option value="">Todos os Tipos</option>
             <option value="Entradas">Entradas</option>
@@ -503,7 +437,7 @@
           </div>
           <div class="flex items-center gap-2 text-xs text-slate-500">
             <button id="tx-delete-selected" type="button" class="hidden items-center gap-1 px-2.5 py-1 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" class="lucide lucide-trash-2 w-3.5 h-3.5"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg>
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
               <span>Excluir selecionados (<span id="tx-selected-count">0</span>)</span>
             </button>
             <label for="tx-sort">Ordenar:</label>
@@ -523,7 +457,7 @@
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
-                <th class="px-3 py-3 w-8"><input id="tx-select-all" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" title="Selecionar todos da página"></th>
+                <th class="px-3 py-3 w-8"><input id="tx-select-all" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" title="Selecionar todos da página" /></th>
                 <th class="px-4 py-3">Data</th>
                 <th class="px-4 py-3">Cliente / Fornecedor</th>
                 <th class="px-4 py-3 text-right">Valor</th>
@@ -559,7 +493,7 @@
         <div class="flex flex-wrap items-center gap-2.5">
           <div class="flex items-center gap-1.5">
             <label for="dre-year" class="text-xs font-medium text-slate-600">Ano:</label>
-            <select id="dre-year" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white"><option value="2027">2027</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select>
+            <select id="dre-year" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white"></select>
           </div>
           <div class="flex items-center gap-1.5">
             <label for="dre-view-mode" class="text-xs font-medium text-slate-600">Visão:</label>
@@ -578,11 +512,11 @@
             </select>
           </div>
           <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer px-2 py-1 rounded-lg hover:bg-slate-50">
-            <input id="dre-hide-zero" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+            <input id="dre-hide-zero" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
             <span>Ocultar zeradas</span>
           </label>
           <button id="dre-export-csv" type="button" class="inline-flex items-center gap-1 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 px-2.5 py-1.5 rounded-lg transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" class="lucide lucide-download w-3.5 h-3.5 text-slate-500"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg> Exportar DRE
+            <i data-lucide="download" class="w-3.5 h-3.5 text-slate-500"></i> Exportar DRE
           </button>
           <button id="dre-toggle-all" type="button" class="text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1.5 rounded-lg transition-colors">
             Recolher grupos
@@ -619,7 +553,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="target" class="lucide lucide-target w-5 h-5"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+              <i data-lucide="target" class="w-5 h-5"></i>
             </div>
             <div>
               <h3 class="text-sm font-semibold text-slate-900">Simulador de Ponto de Equilíbrio &amp; Meta de Vendas</h3>
@@ -630,15 +564,17 @@
           <div class="flex flex-wrap items-center gap-2.5">
             <div class="flex items-center gap-1.5">
               <label for="dre-pe-period" class="text-xs font-medium text-slate-600">Período:</label>
-              <select id="dre-pe-period" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white"><option value="all">Ano Todo (Total)</option><option value="0">Janeiro</option><option value="1">Fevereiro</option><option value="2">Março</option><option value="3">Abril</option><option value="4">Maio</option><option value="5">Junho</option><option value="6">Julho</option><option value="7">Agosto</option><option value="8">Setembro</option><option value="9">Outubro</option><option value="10">Novembro</option><option value="11">Dezembro</option></select>
+              <select id="dre-pe-period" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+                <option value="all">Ano Todo (Total)</option>
+              </select>
             </div>
             <div class="flex items-center gap-1.5">
               <label for="dre-pe-lucro" class="text-xs font-medium text-slate-600">Lucro Desejado (R$):</label>
-              <input id="dre-pe-lucro" type="number" step="100" min="0" value="0" class="w-28 text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 tabular-nums bg-white">
+              <input id="dre-pe-lucro" type="number" step="100" min="0" value="0" class="w-28 text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 tabular-nums bg-white" />
             </div>
             <div class="flex items-center gap-1.5">
               <label for="dre-pe-dias" class="text-xs font-medium text-slate-600">Dias de Venda:</label>
-              <input id="dre-pe-dias" type="number" min="1" max="31" value="26" class="w-16 text-xs border border-slate-300 rounded-lg px-2 py-1.5 tabular-nums bg-white">
+              <input id="dre-pe-dias" type="number" min="1" max="31" value="26" class="w-16 text-xs border border-slate-300 rounded-lg px-2 py-1.5 tabular-nums bg-white" />
             </div>
           </div>
         </div>
@@ -707,11 +643,11 @@
         <div class="flex flex-wrap items-center gap-3">
           <div class="flex items-center gap-1.5">
             <label for="fcm-year" class="text-xs font-medium text-slate-600">Ano:</label>
-            <select id="fcm-year" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white"><option value="2027">2027</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select>
+            <select id="fcm-year" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white"></select>
           </div>
           <div class="flex items-center gap-1.5">
             <label for="fcm-initial-input" class="text-xs font-medium text-slate-600">Saldo Inicial Base (R$):</label>
-            <input id="fcm-initial-input" type="number" step="0.01" class="w-32 text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 tabular-nums bg-white">
+            <input id="fcm-initial-input" type="number" step="0.01" class="w-32 text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 tabular-nums bg-white" />
           </div>
         </div>
       </div>
@@ -760,11 +696,11 @@
         <div class="flex flex-wrap items-center gap-2.5">
           <div class="flex items-center gap-1.5">
             <label for="fcd-year" class="text-xs font-medium text-slate-600">Ano:</label>
-            <select id="fcd-year" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white"><option value="2027">2027</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select>
+            <select id="fcd-year" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white"></select>
           </div>
           <div class="flex items-center gap-1.5">
             <label for="fcd-month" class="text-xs font-medium text-slate-600">Mês:</label>
-            <select id="fcd-month" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white"><option value="1">Janeiro</option><option value="2">Fevereiro</option><option value="3">Março</option><option value="4">Abril</option><option value="5">Maio</option><option value="6">Junho</option><option value="7">Julho</option><option value="8">Agosto</option><option value="9">Setembro</option><option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option></select>
+            <select id="fcd-month" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white"></select>
           </div>
         </div>
       </div>
@@ -815,7 +751,7 @@
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow duration-200">
           <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>Caixa Real Hoje (Realizado)</span>
-            <span class="p-1.5 rounded-md bg-emerald-50 text-emerald-600"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" class="lucide lucide-check-circle-2 w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></span>
+            <span class="p-1.5 rounded-md bg-emerald-50 text-emerald-600"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
           </div>
           <div id="as-kpi-real" class="text-xl font-bold text-slate-900 tabular-nums">R$ 0,00</div>
           <div class="text-xs text-slate-400 mt-1">Apenas valores já compensados</div>
@@ -824,7 +760,7 @@
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow duration-200">
           <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>Stone a Receber (Total Geral)</span>
-            <span class="p-1.5 rounded-md bg-teal-50 text-teal-600"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="credit-card" class="lucide lucide-credit-card w-4 h-4"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg></span>
+            <span class="p-1.5 rounded-md bg-teal-50 text-teal-600"><i data-lucide="credit-card" class="w-4 h-4"></i></span>
           </div>
           <div id="as-kpi-stone-rec" class="text-xl font-bold text-teal-600 tabular-nums">R$ 0,00</div>
           <div id="as-kpi-stone-sub" class="text-xs text-slate-400 mt-1">Recebíveis previstos sem antecipação</div>
@@ -833,7 +769,7 @@
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow duration-200">
           <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>Contas a Pagar (Hoje + 7d)</span>
-            <span class="p-1.5 rounded-md bg-rose-50 text-rose-600"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-clock" class="lucide lucide-calendar-clock w-4 h-4"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"></path><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h5"></path><path d="M17.5 17.5 16 16.3V14"></path><circle cx="16" cy="16" r="6"></circle></svg></span>
+            <span class="p-1.5 rounded-md bg-rose-50 text-rose-600"><i data-lucide="calendar-clock" class="w-4 h-4"></i></span>
           </div>
           <div id="as-kpi-pagar-7d" class="text-xl font-bold text-rose-600 tabular-nums">R$ 0,00</div>
           <div id="as-kpi-pagar-atraso" class="text-xs text-slate-400 mt-1">Vencidas: R$ 0,00</div>
@@ -842,7 +778,7 @@
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow duration-200">
           <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-1">
             <span>Saldo Projetado (30 dias)</span>
-            <span class="p-1.5 rounded-md bg-indigo-50 text-indigo-600"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles w-4 h-4"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg></span>
+            <span class="p-1.5 rounded-md bg-indigo-50 text-indigo-600"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
           </div>
           <div id="as-kpi-proj" class="text-xl font-bold text-indigo-700 tabular-nums">R$ 0,00</div>
           <div class="text-xs text-slate-400 mt-1">Caixa Real + A Receber − A Pagar</div>
@@ -853,7 +789,7 @@
       <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition-shadow duration-200 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="percent" class="lucide lucide-percent w-4 h-4"><line x1="19" x2="5" y1="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
+            <i data-lucide="percent" class="w-4 h-4"></i>
           </div>
           <div>
             <div class="text-xs font-semibold uppercase tracking-wide text-amber-800">Taxas Já Pagas no Mês Atual (Realizado)</div>
@@ -890,7 +826,7 @@
           </div>
           <div class="md:col-span-2">
             <label for="stone-file-input" class="block text-xs font-medium text-slate-700 mb-1">Selecionar arquivo Stone (.xlsx, .xls ou .csv)</label>
-            <input id="stone-file-input" type="file" accept=".xlsx,.xls,.csv" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-700 cursor-pointer border border-slate-200 rounded-lg bg-slate-50 p-1">
+            <input id="stone-file-input" type="file" accept=".xlsx,.xls,.csv" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-700 cursor-pointer border border-slate-200 rounded-lg bg-slate-50 p-1" />
           </div>
         </div>
 
@@ -920,7 +856,7 @@
             <select id="as-pagar-window" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1 bg-white">
               <option value="7">Vencidas + Próximos 7 dias</option>
               <option value="15">Vencidas + Próximos 15 dias</option>
-              <option value="30" selected="">Vencidas + Próximos 30 dias</option>
+              <option value="30" selected>Vencidas + Próximos 30 dias</option>
               <option value="all">Todas as previstas</option>
             </select>
           </div>
@@ -949,7 +885,7 @@
             <select id="as-stone-window" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1 bg-white">
               <option value="7">Hoje + Próximos 7 dias</option>
               <option value="15">Hoje + Próximos 15 dias</option>
-              <option value="30" selected="">Hoje + Próximos 30 dias</option>
+              <option value="30" selected>Hoje + Próximos 30 dias</option>
               <option value="all">Todos os previstos</option>
             </select>
           </div>
@@ -985,7 +921,7 @@
             <option value="Custos Fixos">Custos Fixos</option>
             <option value="Despesas Não Operacionais">Despesas Não Operacionais</option>
           </select>
-          <input id="pc-add-sub" type="text" required="" placeholder="Nova subcategoria..." class="text-xs sm:text-sm border border-slate-300 rounded-lg px-3 py-1.5 w-48 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+          <input id="pc-add-sub" type="text" required placeholder="Nova subcategoria..." class="text-xs sm:text-sm border border-slate-300 rounded-lg px-3 py-1.5 w-48 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
           <button type="submit" class="px-3 py-1.5 text-xs sm:text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors">Adicionar</button>
         </form>
       </div>
@@ -1000,18 +936,18 @@
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <h3 id="modal-tx-title" class="text-base font-semibold text-slate-900">Novo Lançamento</h3>
-        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 p-1 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="form-tx" class="p-5 space-y-4">
-        <input type="hidden" id="f-id">
+        <input type="hidden" id="f-id" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="f-data" class="block text-xs font-medium text-slate-700 mb-1">Data *</label>
-            <input id="f-data" type="date" required="" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <input id="f-data" type="date" required class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
           </div>
           <div>
             <label for="f-tipo" class="block text-xs font-medium text-slate-700 mb-1">Tipo *</label>
-            <select id="f-tipo" required="" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <select id="f-tipo" required class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
               <option value="Entradas">Entradas</option>
               <option value="Saídas">Saídas</option>
             </select>
@@ -1021,37 +957,37 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="f-cliente" class="block text-xs font-medium text-slate-700 mb-1">Cliente / Fornecedor *</label>
-            <input id="f-cliente" type="text" required="" placeholder="Ex: Venda Direta, Fornecedor..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <input id="f-cliente" type="text" required placeholder="Ex: Venda Direta, Fornecedor..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
           </div>
           <div>
             <label for="f-valor" class="block text-xs font-medium text-slate-700 mb-1">Valor (R$) *</label>
-            <input id="f-valor" type="number" step="0.01" min="0.01" required="" placeholder="0,00" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 tabular-nums focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <input id="f-valor" type="number" step="0.01" min="0.01" required placeholder="0,00" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 tabular-nums focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="f-grupo" class="block text-xs font-medium text-slate-700 mb-1">Grupo *</label>
-            <select id="f-grupo" required="" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"></select>
+            <select id="f-grupo" required class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"></select>
           </div>
           <div>
             <label for="f-subgrupo" class="block text-xs font-medium text-slate-700 mb-1">Subgrupo *</label>
-            <select id="f-subgrupo" required="" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"></select>
+            <select id="f-subgrupo" required class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"></select>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label for="f-banco" class="block text-xs font-medium text-slate-700 mb-1">Banco / Forma</label>
-            <input id="f-banco" type="text" placeholder="Ex: Pix, Cresol, Nubank" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <input id="f-banco" type="text" placeholder="Ex: Pix, Cresol, Nubank" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
           </div>
           <div>
             <label for="f-produto" class="block text-xs font-medium text-slate-700 mb-1">Produto / Nº Boleto</label>
-            <input id="f-produto" type="text" placeholder="Opcional" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <input id="f-produto" type="text" placeholder="Opcional" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
           </div>
           <div>
             <label for="f-status" class="block text-xs font-medium text-slate-700 mb-1">Status *</label>
-            <select id="f-status" required="" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <select id="f-status" required class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
               <option value="Realizado">Realizado</option>
               <option value="Previsto">Previsto</option>
             </select>
@@ -1061,7 +997,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2">
             <label for="f-obs" class="block text-xs font-medium text-slate-700 mb-1">Observações</label>
-            <input id="f-obs" type="text" placeholder="Detalhes adicionais..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <input id="f-obs" type="text" placeholder="Detalhes adicionais..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
           </div>
           <div id="f-parcelas-wrap">
             <label for="f-parcelas" class="block text-xs font-medium text-slate-700 mb-1">Repetir / Parcelas</label>
@@ -1091,13 +1027,13 @@
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <h3 class="text-base font-semibold text-slate-900">Saldo Inicial Base</h3>
-        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 p-1 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="form-initial" class="p-5 space-y-4">
         <p class="text-xs text-slate-500">Valor inicial em caixa antes de todos os lançamentos registrados (corresponde ao campo "Inicial" do Fluxo de Caixa Mensal).</p>
         <div>
           <label for="m-initial-val" class="block text-xs font-medium text-slate-700 mb-1">Saldo Inicial (R$)</label>
-          <input id="m-initial-val" type="number" step="0.01" required="" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 tabular-nums focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+          <input id="m-initial-val" type="number" step="0.01" required class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 tabular-nums focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
         </div>
         <div class="flex justify-end gap-2">
           <button type="button" class="close-modal px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg">Cancelar</button>
@@ -1112,7 +1048,7 @@
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <h3 class="text-base font-semibold text-slate-900">Importar Planilha Atualizada</h3>
-        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 p-1 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="p-5 space-y-4">
         <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-3">
@@ -1120,15 +1056,15 @@
           <p class="text-xs text-slate-600">Selecione sua planilha de Fluxo de Caixa atualizada. O sistema lê automaticamente a aba <strong>Lançamentos</strong> e o <strong>Plano de Contas</strong>.</p>
           <div class="flex items-center gap-4 text-xs text-slate-700">
             <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input type="radio" name="import-mode" value="replace" checked="" class="text-indigo-600 focus:ring-indigo-500">
+              <input type="radio" name="import-mode" value="replace" checked class="text-indigo-600 focus:ring-indigo-500" />
               <span>Substituir base atual</span>
             </label>
             <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input type="radio" name="import-mode" value="append" class="text-indigo-600 focus:ring-indigo-500">
+              <input type="radio" name="import-mode" value="append" class="text-indigo-600 focus:ring-indigo-500" />
               <span>Adicionar aos existentes</span>
             </label>
           </div>
-          <input id="csv-file-input" type="file" accept=".xlsx,.xls,.csv" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer">
+          <input id="csv-file-input" type="file" accept=".xlsx,.xls,.csv" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer" />
         </div>
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
           <div>
@@ -1138,7 +1074,7 @@
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btn-backup-json" type="button" class="px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded-lg">Baixar</button>
             <label class="px-2.5 py-1.5 text-xs font-semibold bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 text-indigo-700 rounded-lg cursor-pointer">
-              Restaurar<input id="json-backup-input" type="file" accept=".json" class="hidden">
+              Restaurar<input id="json-backup-input" type="file" accept=".json" class="hidden" />
             </label>
           </div>
         </div>
@@ -1158,7 +1094,7 @@
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <h3 class="text-base font-semibold text-slate-900">Excluir Lançamentos</h3>
-        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 p-1 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="p-5 space-y-3">
         <p class="text-xs text-slate-600">Escolha o que deseja excluir. Você poderá importar uma nova planilha ou restaurar os dados originais depois.</p>
@@ -1167,14 +1103,14 @@
             <div class="text-xs font-semibold text-amber-900">Excluir lançamentos do filtro atual</div>
             <div id="del-filtered-desc" class="text-[11px] text-amber-700">Remove apenas os itens visíveis na aba Lançamentos.</div>
           </div>
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="filter-x" class="lucide lucide-filter-x w-4 h-4 text-amber-700 shrink-0"><path d="M13.013 3H2l8 9.46V19l4 2v-8.54l.9-1.055"></path><path d="m22 3-5 5"></path><path d="m17 3 5 5"></path></svg>
+          <i data-lucide="filter-x" class="w-4 h-4 text-amber-700 shrink-0"></i>
         </button>
         <button id="btn-del-all" type="button" class="w-full text-left p-3.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100/70 transition-colors flex items-center justify-between gap-3">
           <div>
             <div class="text-xs font-semibold text-rose-900">Excluir TODOS os lançamentos</div>
             <div class="text-[11px] text-rose-700">Limpa toda a base de lançamentos e zera o Saldo Base.</div>
           </div>
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" class="lucide lucide-trash-2 w-4 h-4 text-rose-600 shrink-0"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg>
+          <i data-lucide="trash-2" class="w-4 h-4 text-rose-600 shrink-0"></i>
         </button>
       </div>
     </div>
@@ -1197,7 +1133,7 @@
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-2xl overflow-hidden max-h-[85vh] flex flex-col">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <h3 id="modal-day-title" class="text-base font-semibold text-slate-900">Lançamentos do Dia</h3>
-        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 p-1 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div id="modal-day-body" class="p-5 overflow-y-auto space-y-2 text-sm"></div>
     </div>
@@ -1208,7 +1144,7 @@
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <h3 class="text-base font-semibold text-slate-900">Guia Rápido — Fluxo de Caixa</h3>
-        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 p-1 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-600 max-h-[75vh] overflow-y-auto">
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
@@ -1231,11 +1167,11 @@
   <div id="modal-cloud" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-xl overflow-hidden max-h-[92vh] flex flex-col">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-        <div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cloud" class="lucide lucide-cloud w-5 h-5 text-indigo-600"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg><h3 class="text-base font-semibold text-slate-900">Nuvem compartilhada (PC + celular)</h3></div>
-        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 p-1 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        <div class="flex items-center gap-2"><i data-lucide="cloud" class="w-5 h-5 text-indigo-600"></i><h3 class="text-base font-semibold text-slate-900">Nuvem compartilhada (PC + celular)</h3></div>
+        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 p-1 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="p-5 space-y-4 overflow-y-auto text-xs sm:text-sm">
-        <div id="cloud-status-banner" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">Status: <strong class="text-emerald-700">Dados carregados da nuvem</strong> (1187 lançamentos).</div>
+        <div id="cloud-status-banner" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">Status: <strong>Configure a conexão da nuvem uma vez neste aparelho.</strong></div>
         <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900"><strong>Acesso por link, sem senha:</strong> qualquer pessoa que tiver o endereço do aplicativo poderá consultar, incluir, alterar e apagar os dados financeiros compartilhados. Use somente a chave pública anon/publishable; nunca coloque a service_role key neste aplicativo.</div>
         <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-2">
           <div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold text-indigo-900">1. Criar tabela compartilhada no Supabase</span><button id="btn-copy-sql" type="button" class="px-2.5 py-1 text-[11px] font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-md">Copiar SQL</button></div>
@@ -1257,9 +1193,9 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
           <p class="text-[10px] text-indigo-900">Esta tabela permite acesso público compartilhado sem login. Execute o SQL uma única vez no SQL Editor.</p>
         </div>
         <form id="form-cloud" class="space-y-3">
-          <div><label for="cloud-url" class="block text-xs font-medium text-slate-700 mb-1">Supabase Project URL</label><input id="cloud-url" type="url" required="" placeholder="https://seu-projeto.supabase.co" class="w-full text-xs sm:text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none"></div>
-          <div><label for="cloud-key" class="block text-xs font-medium text-slate-700 mb-1">Chave pública (anon / publishable)</label><input id="cloud-key" type="password" required="" autocomplete="off" placeholder="Cole aqui a chave pública do projeto" class="w-full text-xs sm:text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none"></div>
-          <div><label for="cloud-workspace" class="block text-xs font-medium text-slate-700 mb-1">Identificador deste painel</label><input id="cloud-workspace" type="text" value="principal" maxlength="80" required="" class="w-full text-xs sm:text-sm border border-slate-300 rounded-lg px-3 py-2"></div>
+          <div><label for="cloud-url" class="block text-xs font-medium text-slate-700 mb-1">Supabase Project URL</label><input id="cloud-url" type="url" required placeholder="https://seu-projeto.supabase.co" class="w-full text-xs sm:text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none" /></div>
+          <div><label for="cloud-key" class="block text-xs font-medium text-slate-700 mb-1">Chave pública (anon / publishable)</label><input id="cloud-key" type="password" required autocomplete="off" placeholder="Cole aqui a chave pública do projeto" class="w-full text-xs sm:text-sm border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none" /></div>
+          <div><label for="cloud-workspace" class="block text-xs font-medium text-slate-700 mb-1">Identificador deste painel</label><input id="cloud-workspace" type="text" value="principal" maxlength="80" required class="w-full text-xs sm:text-sm border border-slate-300 rounded-lg px-3 py-2" /></div>
           <button type="submit" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">Salvar configuração do Supabase</button>
         </form>
         
@@ -1456,11 +1392,11 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 2800);
+      el._t = setTimeout(() => el.classList.add('hidden'), 9000);
     }
 
     function getAvailableYears() {
-      const yrs = new Set([2025, 2026, 2027]);
+      const yrs = new Set(Array.from({length: 26}, (_, i) => 2025 + i));
       state.lancamentos.forEach(t => {
         if (t.data && t.data.length >= 4) {
           const y = parseInt(t.data.slice(0, 4), 10);
@@ -1767,6 +1703,17 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
         else if (t.tipo === 'Saídas') outs += t.valor;
       }
       return state.saldoInicialBase + ins - outs;
+    }
+
+    function captureCashBalance() {
+      return calcCumulativeUntil(toLocalISODate(), 'Realizado');
+    }
+
+    function showImportCashAlert(before, count, source) {
+      const after = captureCashBalance();
+      const delta = after - before;
+      const verb = delta > 0.004 ? 'AUMENTOU' : delta < -0.004 ? 'DIMINUIU' : 'NÃO TEVE ALTERAÇÃO';
+      showToast(`${source}: ${verb} ${fmtBRL(Math.abs(delta))} no caixa realizado. Antes: ${fmtBRL(before)} | Depois: ${fmtBRL(after)} | ${count} lançamento(s) processado(s).`);
     }
 
     // ==================== DASHBOARD ====================
@@ -3200,6 +3147,7 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
         if (!file) return;
         const mode = document.querySelector('input[name="import-mode"]:checked')?.value || 'replace';
         const isExcel = /\.(xlsx|xls)$/i.test(file.name);
+        const cashBeforeImport = captureCashBalance();
 
         if (isExcel) {
           if (typeof XLSX === 'undefined') {
@@ -3294,7 +3242,7 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
               updateHeaderBalance();
               closeAllModals();
               renderActiveTab();
-              showToast(`Planilha importada: ${imported.length} lançamentos!`);
+              showImportCashAlert(cashBeforeImport, imported.length, 'Importação de planilha concluída');
             } catch (err) {
               showToast('Erro ao ler a planilha Excel. Verifique o formato.');
             }
@@ -3333,7 +3281,7 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
             populateYearSelects();
             closeAllModals();
             renderActiveTab();
-            showToast(`${imported.length} lançamentos importados!`);
+            showImportCashAlert(cashBeforeImport, imported.length, 'Importação CSV concluída');
           };
           reader.readAsText(file, 'UTF-8');
         }
@@ -3439,6 +3387,7 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
         const file = e.target.files[0];
         if (!file) return;
         const importType = document.getElementById('stone-import-type').value; // 'extrato' or 'agenda'
+        const cashBeforeImport = captureCashBalance();
         const isExcel = /\.(xlsx|xls)$/i.test(file.name);
 
         const processStoneRows = (rawRows) => {
@@ -3680,7 +3629,7 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
             state.txPage = 1;
             switchTab('lancamentos');
           });
-          showToast('Extrato Stone importado com sucesso!');
+          showImportCashAlert(cashBeforeImport, added + feesAdded + reconciled, 'Importação Stone concluída');
         };
 
         if (isExcel) {
@@ -3780,5 +3729,5 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
 
     document.addEventListener('DOMContentLoaded', () => { init(); setTimeout(() => initializeCloudSync(), 1200); });
   </script>
-
-</body></html>
+</body>
+</html>
