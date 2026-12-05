@@ -1240,8 +1240,8 @@ create policy "public_shared_delete" on public.fluxo_caixa_publico_v1 for delete
       dreViewMode: 'monthly',
       dreCollapsedGroups: new Set(),
       fcmYear: 2026,
-      fcdYear: 2026,
-      fcdMonth: 11,
+      fcdYear: new Date().getFullYear(),
+      fcdMonth: new Date().getMonth() + 1,
       txPage: 1,
       txPageSize: 50,
       selectedTxIds: new Set()
